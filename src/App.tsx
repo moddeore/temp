@@ -8,6 +8,9 @@ import { ExperienceSection } from './components/ExperienceSection';
 import { FloatingDock } from './components/FloatingDock';
 import { HackathonsSection } from './components/HackathonsSection';
 import { HeroSection } from './components/HeroSection';
+import { McpAgentProvider } from './components/McpAgentContext';
+import { McpAgentDrawer } from './components/McpAgentDrawer';
+import { McpAgentSection } from './components/McpAgentSection';
 import { ProgrammingSection } from './components/ProgrammingSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { SkillsSection } from './components/SkillsSection';
@@ -29,26 +32,30 @@ export default function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-background text-foreground overflow-x-hidden">
-      <AmbientBackground />
-      <main>
-        <HeroSection />
-        <AboutSection />
-        <ExperienceSection />
-        <SkillsSection />
-        <ProjectsSection />
-        <ProgrammingSection />
-        <HackathonsSection />
-        <EventsSection />
-        <AffiliationsSection />
-        <ContactSection />
-        <footer className="py-7 border-t border-blue-500/10 pb-24">
-          <div className="container mx-auto px-4 text-center text-gray-400 text-sm">
-            <p>© {new Date().getFullYear()} {SITE.copyrightName}. All Rights Reserved.</p>
-          </div>
-        </footer>
-      </main>
-      {showDock && <FloatingDock />}
-    </div>
+    <McpAgentProvider>
+      <div className="relative min-h-screen bg-background text-foreground overflow-x-hidden">
+        <AmbientBackground />
+        <main>
+          <HeroSection />
+          <AboutSection />
+          <ExperienceSection />
+          <SkillsSection />
+          <ProjectsSection />
+          <ProgrammingSection />
+          <HackathonsSection />
+          <EventsSection />
+          <AffiliationsSection />
+          <McpAgentSection />
+          <ContactSection />
+          <footer className="py-7 border-t border-blue-500/10 pb-24">
+            <div className="container mx-auto px-4 text-center text-gray-400 text-sm">
+              <p>© {new Date().getFullYear()} {SITE.copyrightName}. All Rights Reserved.</p>
+            </div>
+          </footer>
+        </main>
+        {showDock && <FloatingDock />}
+        <McpAgentDrawer />
+      </div>
+    </McpAgentProvider>
   );
 }

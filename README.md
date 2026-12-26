@@ -31,7 +31,19 @@ npm run preview
 
 1. Push this folder to a GitHub repository.
 2. Import the repository into [Vercel](https://vercel.com/new) (framework preset: **Vite**).
-3. Deploy — `vercel.json` is already configured for SPA routing.
+3. *(Optional)* Add `GEMINI_API_KEY` (and optional `GEMINI_MODEL`, default `gemini-2.5-flash`) under **Project Settings → Environment Variables** to enable live Google Gemini tool-calling inside `/api/agent`. Without it, the site runs seamlessly using the built-in local MCP tool-calling engine.
+4. Deploy — `vercel.json` is configured so `/api/*` routes directly to Vercel Functions while all other paths serve the SPA.
+
+## MCP Portfolio Agent & Server
+
+This portfolio includes both an **in-site interactive AI chat agent** (floating bottom-right drawer + `#mcp-agent` section) and a **real MCP Server endpoint** (`/api/mcp`, Streamable HTTP JSON-RPC 2.0):
+
+- **Shared MCP Registry:** `src/mcp/tools.ts` (10 tools — 8 data tools exposed externally + 2 client UI action tools, plus 5 resources & 3 prompts)
+- **Local Fallback Agent:** `src/mcp/localAgent.ts`
+- **External MCP Server:** `api/mcp.ts` (`GET` manifest, `POST` JSON-RPC 2.0: `initialize`, `ping`, `tools/list`, `tools/call`, `resources/list`, `resources/read`, `prompts/list`, `prompts/get`)
+- **Gemini Tool-Calling Agent Route:** `api/agent.ts`
+
+Connect Claude Desktop, Cursor, or VS Code to `https://<your-domain>/api/mcp` using the ready-to-copy snippets inside the **MCP Portfolio Agent** section on the site.
 
 ## Optional Next Steps
 

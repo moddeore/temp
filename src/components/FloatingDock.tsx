@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Award, Calendar, Code2, Cpu, Home, Mail, Terminal, User } from 'lucide-react';
+import { Award, Bot, Calendar, Code2, Cpu, Home, Mail, Terminal, User } from 'lucide-react';
 
 const NAV_ITEMS = [
   { icon: Home, label: 'Home', href: '#home' },
@@ -10,6 +10,7 @@ const NAV_ITEMS = [
   { icon: Terminal, label: 'Programming', href: '#programming' },
   { icon: Award, label: 'Hackathons', href: '#hackathons' },
   { icon: Calendar, label: 'Events', href: '#events' },
+  { icon: Bot, label: 'MCP', href: '#mcp-agent' },
   { icon: Mail, label: 'Contact', href: '#contact' },
 ];
 
