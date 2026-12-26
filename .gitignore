@@ -1,0 +1,22 @@
+# Dependencies & build output
+node_modules/
+dist/
+.vite/
+
+# Environment & secrets
+.env
+.env.*
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+*.log
+
+# Local raw assets, drafts & duplicates (not needed to build or deploy)
+/EventsAndSpeacking/
+/Projects/
+/github-profile-readme/
+/LINKEDIN_PROFILE_KIT.md
+/PORTFOLIO_INFO.md
+/Mod_Resume.pdf
+/public/media/events/chess tournament/photogallay.jpeg
